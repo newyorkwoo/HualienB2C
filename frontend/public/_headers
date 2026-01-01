@@ -1,0 +1,72 @@
+# 所有頁面的安全 Headers
+/*
+  # 防止點擊劫持攻擊
+  X-Frame-Options: DENY
+  
+  # 防止 MIME 類型嗅探
+  X-Content-Type-Options: nosniff
+  
+  # 啟用瀏覽器內建的 XSS 防護
+  X-XSS-Protection: 1; mode=block
+  
+  # Referrer 政策
+  Referrer-Policy: strict-origin-when-cross-origin
+  
+  # 權限政策 - 限制瀏覽器功能
+  Permissions-Policy: geolocation=(self), microphone=(), camera=(), payment=()
+  
+  # HSTS - 強制使用 HTTPS（生產環境）
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  
+  # Content Security Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.railway.app https://*.render.com https://*.fly.dev; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+
+# 靜態資源長期快取
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# JavaScript 和 CSS 檔案
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+  
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML 檔案不快取，確保更新即時生效
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# 圖片檔案適度快取
+/*.jpg
+  Cache-Control: public, max-age=604800
+
+/*.jpeg
+  Cache-Control: public, max-age=604800
+
+/*.png
+  Cache-Control: public, max-age=604800
+
+/*.gif
+  Cache-Control: public, max-age=604800
+
+/*.svg
+  Cache-Control: public, max-age=604800
+
+/*.webp
+  Cache-Control: public, max-age=604800
+
+# 字體檔案長期快取
+/*.woff
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.ttf
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.eot
+  Cache-Control: public, max-age=31536000, immutable

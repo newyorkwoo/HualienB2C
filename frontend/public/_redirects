@@ -1,0 +1,9 @@
+# SPA 路由支援 - 所有路徑都返回 index.html
+# 這確保 Vue Router 的 history 模式可以正常工作
+/*    /index.html   200
+
+# 強制 HTTPS（如果需要）
+# http://*  https://:splat  301!
+
+# API 代理（可選 - 如果需要通過 Netlify Functions 代理 API）
+# /api/*  https://your-backend-api.com/api/:splat  200

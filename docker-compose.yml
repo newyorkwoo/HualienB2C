@@ -1,0 +1,112 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 資料庫（含 PostGIS 擴充）
+  postgres:
+    image: postgis/postgis:15-3.3
+    container_name: hualien_postgres
+    environment:
+      POSTGRES_DB: hualien_b2c
+      POSTGRES_USER: hualien_user
+      POSTGRES_PASSWORD: hualien_password
+      PGDATA: /var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U hualien_user -d hualien_b2c" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hualien_network
+
+  # FastAPI 後端
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hualien_backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://hualien_user:hualien_password@postgres:5432/hualien_b2c
+      - SECRET_KEY=dev_secret_key_change_in_production_123456789
+      - DEBUG=True
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+    volumes:
+      - ./backend:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - hualien_network
+
+  # Redis 快取（用於高並發優化）
+  redis:
+    image: redis:7-alpine
+    container_name: hualien_redis
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - hualien_network
+
+  # Vue 3 前端（開發模式）
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: hualien_frontend
+    command: npm run dev -- --host
+    ports:
+      - "5174:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000/api/v1
+      - VITE_APP_NAME=花蓮商家網
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - hualien_network
+
+  # pgAdmin（可選，資料庫管理工具）
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: hualien_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@hualien.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - hualien_network
+    profiles:
+      - tools
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  hualien_network:
+    driver: bridge

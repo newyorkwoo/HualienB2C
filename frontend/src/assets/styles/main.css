@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-white text-neutral-800 font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-neutral-900 font-medium tracking-tight;
+  }
+}
+
+@layer components {
+
+  /* 北歐風格按鈕 */
+  .btn-primary {
+    @apply px-6 py-3 bg-primary-600 text-white rounded-nordic font-medium tracking-wide transition-all duration-200 hover:bg-primary-700 hover:shadow-nordic-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-neutral-100 text-neutral-800 rounded-nordic font-medium tracking-wide transition-all duration-200 hover:bg-neutral-200 hover:shadow-nordic focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 bg-white border-2 border-neutral-300 text-neutral-800 rounded-nordic font-medium tracking-wide transition-all duration-200 hover:border-primary-600 hover:text-primary-600 hover:shadow-nordic focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 active:scale-95;
+  }
+
+  /* 北歐風格卡片 */
+  .card-nordic {
+    @apply bg-white rounded-nordic shadow-nordic p-6 transition-all duration-200 hover:shadow-nordic-md;
+  }
+
+  /* 輸入框 */
+  .input-nordic {
+    @apply w-full px-4 py-2.5 bg-white border border-neutral-300 rounded-nordic text-neutral-900 placeholder-neutral-400 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 hover:border-neutral-400;
+  }
+
+  /* 標籤 */
+  .badge-nordic {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-neutral-100 text-neutral-700;
+  }
+
+  /* 容器 */
+  .container-nordic {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* 分隔線 */
+  .divider-nordic {
+    @apply border-t border-neutral-200 my-8;
+  }
+}
+
+@layer utilities {
+
+  /* 文字漸變效果 */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent;
+  }
+
+  /* 玻璃擬態效果 */
+  .glass-nordic {
+    @apply bg-white/60 backdrop-blur-md;
+  }
+
+  /* 懸浮效果 */
+  .hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-1;
+  }
+}
+
+/* 捲軸樣式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-neutral-400;
+}
+
+/* 選擇文字顏色 */
+::selection {
+  @apply bg-primary-200 text-primary-900;
+}

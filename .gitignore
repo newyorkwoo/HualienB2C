@@ -1,0 +1,47 @@
+# Frontend
+/frontend/node_modules
+/frontend/dist
+/frontend/.env.local
+/frontend/.env.*.local
+
+# Backend
+/backend/__pycache__
+/backend/**/*.pyc
+/backend/**/*.pyo
+/backend/**/*.pyd
+/backend/.Python
+/backend/venv
+/backend/env
+/backend/.pytest_cache
+/backend/.coverage
+/backend/htmlcov
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+!.env.example
+!.env.development
+!.env.production
+
+# Docker
+docker-compose.override.yml

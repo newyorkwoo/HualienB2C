@@ -1,0 +1,70 @@
+[build]
+  command = "cd frontend && npm run build"
+  publish = "frontend/dist"
+  
+[build.environment]
+  NODE_VERSION = "18"
+
+# SPA 路由支持 - 所有路徑都返回 index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# 強制 HTTPS 重定向
+[[redirects]]
+  from = "http://hualienb2c.netlify.app/*"
+  to = "https://hualienb2c.netlify.app/:splat"
+  status = 301
+  force = true
+
+# 安全 Headers - 所有頁面
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # 防止點擊劫持
+    X-Frame-Options = "DENY"
+    
+    # 防止 MIME 類型嗅探
+    X-Content-Type-Options = "nosniff"
+    
+    # XSS 防護
+    X-XSS-Protection = "1; mode=block"
+    
+    # Referrer 政策
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # 權限政策 - 限制瀏覽器功能存取
+    Permissions-Policy = "geolocation=(self), microphone=(), camera=(), payment=()"
+    
+    # HSTS - 強制 HTTPS（僅生產環境）
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    
+    # Content Security Policy
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://your-backend-api.com; frame-ancestors 'none';"
+
+# Cache 控制 - 靜態資源長期快取
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache 控制 - HTML 檔案不快取
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Cache 控制 - Service Worker
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# API 代理（可選 - 如果需要通過 Netlify 代理 API 請求）
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://your-backend-api.com/api/:splat"
+#   status = 200
+#   force = true
+#   headers = {X-From = "Netlify"}

@@ -1,0 +1,92 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 資料庫（含 PostGIS 擴充）
+  postgres:
+    image: postgis/postgis:15-3.3
+    container_name: hualien_postgres
+    environment:
+      POSTGRES_DB: hualien_b2c
+      POSTGRES_USER: hualien_user
+      POSTGRES_PASSWORD: hualien_password
+      PGDATA: /var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U hualien_user -d hualien_b2c" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hualien_network
+
+  # Redis 快取
+  redis:
+    image: redis:7-alpine
+    container_name: hualien_redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: [ "CMD", "redis-cli", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hualien_network
+
+  # FastAPI 後端
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hualien_backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8001:8000"
+    environment:
+      - DATABASE_URL=postgresql://hualien_user:hualien_password@postgres:5432/hualien_b2c
+      - SECRET_KEY=dev_secret_key_change_in_production_123456789
+      - DEBUG=True
+      - CORS_ORIGINS=http://localhost:5174,http://localhost:3000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=0
+    volumes:
+      - ./backend:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - hualien_network
+
+  # Vue.js 前端
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    container_name: hualien_frontend
+    ports:
+      - "5174:5173"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8001/api/v1
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+    networks:
+      - hualien_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  hualien_network:
+    driver: bridge

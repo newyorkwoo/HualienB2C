@@ -44,7 +44,7 @@ const fetchMerchantDetail = async () => {
         : (productsResponse.data.products || [])
     }
   } catch (error) {
-    console.error('獲取商家資料失敗:', error)
+    // 錯誤已由 API 攔截器處理
   } finally {
     loading.value = false
   }
@@ -72,7 +72,6 @@ const getProductImage = (product) => {
     }
     return 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop'
   } catch (e) {
-    console.error('Error parsing product images:', e, product)
     return product.thumbnail_url || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop'
   }
 }

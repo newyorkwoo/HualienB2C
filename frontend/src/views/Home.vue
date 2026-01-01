@@ -22,8 +22,6 @@ const fetchLatestData = async () => {
       order: 'desc'
     })
     
-    console.log('商家響應:', merchantsResponse)
-    
     if (merchantsResponse.success) {
       // 後端返回格式：{ success: true, data: [...], pagination: {...} }
       const merchants = Array.isArray(merchantsResponse.data) 
@@ -37,8 +35,6 @@ const fetchLatestData = async () => {
       
       latestMerchants.value = uniqueMerchants
       
-      console.log('最新商家:', latestMerchants.value)
-      
       // 如果有商家，獲取第一家商家的商品
       if (latestMerchants.value.length > 0) {
         const firstMerchant = latestMerchants.value[0]
@@ -47,8 +43,6 @@ const fetchLatestData = async () => {
           limit: 6,
           is_active: true
         })
-        
-        console.log('商品響應:', productsResponse)
         
         if (productsResponse.success) {
           featuredProducts.value = Array.isArray(productsResponse.data)
@@ -100,7 +94,6 @@ const getProductImage = (product) => {
     }
     return 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop'
   } catch (e) {
-    console.error('Error parsing product images:', e, product)
     return product.thumbnail_url || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop'
   }
 }

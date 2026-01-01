@@ -105,17 +105,17 @@ api.interceptors.response.use(
 
       // 處理 403 無權限
       if (status === 403) {
-        console.error('無權限訪問:', data.detail || '權限不足')
+        // 錯誤已通過 UI 提示處理
       }
 
       // 處理 404 未找到
       if (status === 404) {
-        console.error('資源未找到:', data.detail || '請求的資源不存在')
+        // 錯誤已通過 UI 提示處理
       }
 
       // 處理 422 驗證錯誤
       if (status === 422) {
-        console.error('資料驗證失敗:', data.detail || '請檢查輸入資料')
+        // 錯誤已通過 UI 提示處理
       }
 
       // 返回錯誤訊息

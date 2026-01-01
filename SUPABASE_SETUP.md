@@ -14,6 +14,7 @@
 1. 登入 [Supabase Dashboard](https://app.supabase.com)
 2. 點擊 "New Project"
 3. 填寫專案資訊：
+
    - **Name**: HualienB2C
    - **Database Password**: 設定強密碼（記下來）
    - **Region**: 選擇最近的區域（建議 Northeast Asia - Tokyo）
@@ -46,6 +47,7 @@ SELECT PostGIS_Version();
 3. 選擇 **URI** 格式
 
 您會看到類似這樣的連接字串：
+
 ```
 postgresql://postgres:[YOUR-PASSWORD]@db.abcdefghijklmn.supabase.co:5432/postgres
 ```
@@ -53,6 +55,7 @@ postgresql://postgres:[YOUR-PASSWORD]@db.abcdefghijklmn.supabase.co:5432/postgre
 **兩種連接模式：**
 
 - **直接連接（端口 5432）**: 適合開發環境
+
   ```
   postgresql://postgres:[PASSWORD]@db.[PROJECT-REF].supabase.co:5432/postgres
   ```
@@ -132,6 +135,7 @@ python create_test_merchants.py
 如果前端部署在 Netlify：
 
 **netlify.toml**（建立此文件）：
+
 ```toml
 [build]
   base = "frontend"
@@ -153,10 +157,11 @@ python create_test_merchants.py
 **更新前端 API 基礎 URL**：
 
 編輯 `frontend/src/services/api.js`：
+
 ```javascript
-const baseURL = import.meta.env.PROD 
-  ? 'https://your-backend-url.com/api/v1'  // 生產環境
-  : 'http://localhost:8000/api/v1'          // 開發環境
+const baseURL = import.meta.env.PROD
+  ? "https://your-backend-url.com/api/v1" // 生產環境
+  : "http://localhost:8000/api/v1"; // 開發環境
 ```
 
 ## 🔒 安全性檢查清單
@@ -249,12 +254,14 @@ with engine.connect() as conn:
 ## 💰 成本估算
 
 **Supabase 免費層限制：**
+
 - 500MB 資料庫空間
 - 2GB 帶寬/月
 - 50,000 月活躍用戶
 - 500MB 檔案儲存
 
 **升級至 Pro 計畫（$25/月）：**
+
 - 8GB 資料庫空間
 - 50GB 帶寬/月
 - 100,000 月活躍用戶
@@ -272,19 +279,25 @@ with engine.connect() as conn:
 ## ❓ 常見問題
 
 ### Q: 為什麼要用連接池（port 6543）？
+
 A: 連接池可以有效管理資料庫連接，避免連接數耗盡，特別適合 serverless 或高並發場景。
 
 ### Q: 可以使用 Supabase 的 Auth 嗎？
+
 A: 可以，但專案已實作 JWT 認證。如果要切換到 Supabase Auth，需要重構認證邏輯。
 
 ### Q: 資料庫遷移失敗怎麼辦？
+
 A: 檢查：
+
 1. DATABASE_URL 是否正確
 2. PostGIS 是否已啟用
 3. 查看 Supabase Logs 的錯誤訊息
 
 ### Q: 如何備份資料？
+
 A: Supabase 自動每日備份（保留 7 天）。也可以手動匯出：
+
 ```bash
 pg_dump -h db.[PROJECT-REF].supabase.co -U postgres -d postgres > backup.sql
 ```
@@ -292,6 +305,7 @@ pg_dump -h db.[PROJECT-REF].supabase.co -U postgres -d postgres > backup.sql
 ## 🎉 完成！
 
 資料庫配置完成後：
+
 1. 後端可以部署到 Railway/Render/Fly.io
 2. 前端可以部署到 Netlify/Vercel
 3. 資料庫使用 Supabase 託管
